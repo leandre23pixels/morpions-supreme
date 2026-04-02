@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini-jeu - Morpion Supreme</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-orb orb-one"></div>
+  <div class="bg-orb orb-two"></div>
+  <div class="bg-grid"></div>
+
+  <main class="app-shell">
+    <section id="homeScreen" class="panel hero-screen">
+      <div class="hero-copy">
+        <p class="eyebrow">Mini-jeu 1</p>
+        <h1>Morpion Supreme</h1>
+        <p class="hero-text">
+          Un morpion retravaille avec ecran d'accueil, mode solo contre une IA a niveaux,
+          mode duo local et ambiance plus propre pour ta chaine de mini-jeux.
+        </p>
+        <div class="hero-badges">
+          <span>Solo vs IA</span>
+          <span>Duo local</span>
+          <span>4 niveaux</span>
+        </div>
+
+        <div class="hero-preview">
+          <div class="preview-line">
+            <span>X</span>
+            <span>O</span>
+            <span>X</span>
+          </div>
+          <div class="preview-line">
+            <span>O</span>
+            <span>X</span>
+            <span>O</span>
+          </div>
+          <div class="preview-line">
+            <span></span>
+            <span>X</span>
+            <span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <h2>Lancer une partie</h2>
+
+        <div class="control-group">
+          <span class="control-label">Mode</span>
+          <div class="choice-grid">
+            <button class="choice-btn active" data-mode="ai" id="modeAiBtn">Solo contre IA</button>
+            <button class="choice-btn" data-mode="duo" id="modeDuoBtn">Duo local</button>
+          </div>
+        </div>
+
+        <div class="control-group" id="levelGroup">
+          <span class="control-label">Niveau de l'IA</span>
+          <div class="choice-grid levels">
+            <button class="choice-btn active" data-level="easy">Facile</button>
+            <button class="choice-btn" data-level="medium">Moyen</button>
+            <button class="choice-btn" data-level="hard">Difficile</button>
+            <button class="choice-btn" data-level="impossible">Impossible</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label">Qui commence ?</span>
+          <div class="choice-grid">
+            <button class="choice-btn active" data-starter="X">Joueur X</button>
+            <button class="choice-btn" data-starter="O">Joueur O / IA</button>
+          </div>
+        </div>
+
+        <button id="startGameBtn" class="primary-btn">Commencer</button>
+
+        <div class="credits-box">
+          <p class="credits-title">Credits</p>
+          <p class="credits-text">Jeu cree par Leand avec l'aide de Codex.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="panel game-screen hidden">
+      <div class="topbar">
+        <button id="backHomeBtn" class="ghost-btn">Retour accueil</button>
+        <div class="topbar-mode">
+          <span id="modeLabel">Solo contre IA</span>
+          <span id="levelLabel">Facile</span>
+        </div>
+      </div>
+
+      <section class="compact-hud">
+        <div class="hud-pill">
+          <span>Tour</span>
+          <strong id="currentPlayer">X</strong>
+        </div>
+        <div class="hud-pill">
+          <span>Etat</span>
+          <strong id="roundState">En cours</strong>
+        </div>
+        <div class="hud-pill">
+          <span id="labelX">Joueur X</span>
+          <strong id="scoreX">0</strong>
+        </div>
+        <div class="hud-pill">
+          <span id="labelO">IA</span>
+          <strong id="scoreO">0</strong>
+        </div>
+      </section>
+
+      <section class="progress-strip" aria-label="Resume de manche">
+        <div class="progress-track">
+          <div id="turnBadge" class="turn-badge x-turn">Tour du joueur X</div>
+        </div>
+      </section>
+
+      <section class="panel board-panel board-panel-large">
+        <div class="board-glow"></div>
+        <section id="board" class="board" aria-label="Grille de morpion">
+          <button class="cell" data-index="0" aria-label="Case 1"></button>
+          <button class="cell" data-index="1" aria-label="Case 2"></button>
+          <button class="cell" data-index="2" aria-label="Case 3"></button>
+          <button class="cell" data-index="3" aria-label="Case 4"></button>
+          <button class="cell" data-index="4" aria-label="Case 5"></button>
+          <button class="cell" data-index="5" aria-label="Case 6"></button>
+          <button class="cell" data-index="6" aria-label="Case 7"></button>
+          <button class="cell" data-index="7" aria-label="Case 8"></button>
+          <button class="cell" data-index="8" aria-label="Case 9"></button>
+        </section>
+
+        <p id="message" class="message">La partie va commencer.</p>
+        <p id="aiHint" class="under-message">L'IA facile joue surtout au hasard, l'impossible ne laisse presque aucune ouverture.</p>
+
+        <div id="resultBanner" class="result-banner hidden" aria-live="polite">
+          <p id="resultTitle" class="result-title">Victoire</p>
+          <p id="resultText" class="result-text">Une nouvelle manche ?</p>
+          <div class="result-actions">
+            <button id="playAgainBtn" class="primary-btn">Rejouer</button>
+            <button id="changeModeBtn" class="secondary-btn">Changer de mode</button>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="resetBoardBtn" class="primary-btn">Relancer la manche</button>
+          <button id="resetScoresBtn" class="secondary-btn">Remettre les scores a zero</button>
+        </div>
+
+        <p class="footer-credit">Credits: Leand x Codex</p>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
