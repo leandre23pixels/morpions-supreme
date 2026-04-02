@@ -198,27 +198,6 @@ h1 {
   font-size: 2rem;
 }
 
-.credits-box {
-  margin-top: 18px;
-  padding: 14px 16px;
-  border-radius: 18px;
-  background: rgba(76, 52, 36, 0.06);
-}
-
-.credits-title {
-  margin-bottom: 4px;
-  font-size: 0.85rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--brown-soft);
-}
-
-.credits-text {
-  margin: 0;
-  line-height: 1.5;
-  color: var(--brown);
-}
 
 .control-group + .control-group {
   margin-top: 18px;
@@ -506,12 +485,6 @@ h1 {
   margin-top: 16px;
 }
 
-.footer-credit {
-  margin: 14px 0 0;
-  text-align: center;
-  font-size: 0.9rem;
-  color: var(--brown-soft);
-}
 
 @media (max-width: 920px) {
   .hero-screen {
